@@ -59,7 +59,7 @@ class EditProfileView(LoginRequiredMixin, UpdateView):
 class ChangePassword(LoginRequiredMixin, PasswordChangeView):
     template_name = 'users/change_password.html'
     success_url = reverse_lazy('password_change_done')
-    
+
     def form_valid(self, form):
         messages.success(self.request, "Password changed successfully")
         return super().form_valid(form)
