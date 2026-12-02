@@ -36,6 +36,7 @@ class Students(models.Model):
 
 class Attendance(models.Model):
     student = models.ForeignKey('Students', on_delete=models.PROTECT)
+    username = models.CharField(max_length=255, unique=True)
     date = models.ForeignKey('Dates', on_delete=models.PROTECT)
     is_present = models.BooleanField(default=False)
 
