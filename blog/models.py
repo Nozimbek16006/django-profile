@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 import uuid
 
 class Dates(models.Model):
@@ -31,3 +32,5 @@ class Attendance(models.Model):
 
     def __str__(self):
         return self.student.name
+
+class CourseYear(models.Model):
