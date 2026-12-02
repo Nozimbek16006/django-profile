@@ -33,4 +33,3 @@ class Attendance(models.Model):
     def __str__(self):
         return self.student.name
 
-class CourseYear(models.Model):
