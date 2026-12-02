@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 import uuid
+import re
 
 class CustomUser(AbstractUser):
     ROLE_CHOICES = (
@@ -18,6 +19,18 @@ class CustomUser(AbstractUser):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
+
+    @property
+    def course_year(self):
+        match = re.search(r'(?<!\d)(23|24|25)(?!\d)', self.username or '')
+        if not match:
+            return None
+        year_code = match.group(1)
+        return {
+            '23': 4,
+            '24': 3,
+            '25': 2,
+        }.get(year_code)
 
     def __str__(self):
         return self.username
