@@ -7,7 +7,7 @@
 <body>
 
 {% for date in dates %}
-    <a href="{% url 'dates_with_course' date.course.id %}">{{ date }}</a> <br>
+    <a href="{% url 'dates_with_course' %}">{{ date }}</a> <br>
 {% endfor %}
 
 </body>

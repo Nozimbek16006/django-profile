@@ -15,4 +15,4 @@ class ModelNameAdmin(admin.ModelAdmin):
 
 @admin.register(Attendance)
 class AttendanceAdmin(admin.ModelAdmin):
-    list_display = ['student', 'date', 'is_present']
+    list_display = ['student', 'date', 'course', 'is_present']
