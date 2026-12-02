@@ -17,18 +17,19 @@ class Courses(models.Model):
         return self.name
 
 class Students(models.Model):
-    YEAR_CHOICES = [
-        {
-            '23': 4,
-            '24': 3,
-            '25': 2,
-            '26': 1,
-         }
-    ]
+    class CourseYear(models.IntegerChoices):
+        FIRST = 26, "1-kurs"
+        SECOND = 25, "2-kurs"
+        THIRD = 24, "3-kurs"
+        FOURTH = 23, "4-kurs"
+
+    course_year = models.IntegerField(
+        choices=CourseYear.choices,
+        default=CourseYear.FIRST,
+    )
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
     course = models.ForeignKey('Courses', on_delete=models.PROTECT)
-    course_year = models.IntegerField(choices=YEAR_CHOICES)
 
     def __str__(self):
         return self.name
