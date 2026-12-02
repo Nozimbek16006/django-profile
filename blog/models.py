@@ -17,9 +17,18 @@ class Courses(models.Model):
         return self.name
 
 class Students(models.Model):
+    YEAR_CHOICES = [
+        {
+            '23': 4,
+            '24': 3,
+            '25': 2,
+            '26': 1,
+         }
+    ]
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
     course = models.ForeignKey('Courses', on_delete=models.PROTECT)
+    course_year = models.IntegerField(choices=YEAR_CHOICES)
 
     def __str__(self):
         return self.name
@@ -31,4 +40,3 @@ class Attendance(models.Model):
 
     def __str__(self):
         return self.student.name
-

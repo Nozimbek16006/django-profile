@@ -3,7 +3,7 @@ from .models import *
 
 @admin.register(Dates)
 class DatesAdmin(admin.ModelAdmin):
-    list_display = ['date', 'course', ]
+    list_display = ['date', 'course', 'course_year']
 
 
 @admin.register(Courses)
