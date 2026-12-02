@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>$Title$</title>
+    <title>Title</title>
 </head>
 <body>
-$END$
+{% for student in students %}
+    <p>{{ student.name }} - {{ student.course.name }} - {{ student.date }}</p>
+{% endfor %}
 </body>
 </html>
