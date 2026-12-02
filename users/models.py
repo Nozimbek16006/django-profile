@@ -22,7 +22,7 @@ class CustomUser(AbstractUser):
 
     @property
     def course_year(self):
-        match = re.search(r'(?<!\d)(23|24|25)(?!\d)', self.username or '')
+        match = re.search(r'(?<!\d)(23|24|25|26)(?!\d)', self.username or '')
         if not match:
             return None
         year_code = match.group(1)
@@ -30,6 +30,7 @@ class CustomUser(AbstractUser):
             '23': 4,
             '24': 3,
             '25': 2,
+            '26': 1,
         }.get(year_code)
 
     def __str__(self):
