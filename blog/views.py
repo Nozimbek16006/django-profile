@@ -13,4 +13,5 @@ def dates_with_course(request):
     context = {
         'courses': find_course
     }
+    return render(request, 'davomat/dates_with_course.html', context)
 
