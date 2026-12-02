@@ -5,7 +5,6 @@ from .models import *
 class DatesAdmin(admin.ModelAdmin):
     list_display = ['date', 'course', 'course_year']
 
-
 @admin.register(Courses)
 class CoursesAdmin(admin.ModelAdmin):
     list_display = ['name']
