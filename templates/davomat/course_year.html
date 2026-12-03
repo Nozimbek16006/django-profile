@@ -2,10 +2,10 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <title>{{ year }}-kurs talabalari</title>
+    <title>{{ students.course_year }}-kurs talabalari</title>
 </head>
 <body>
-    <h1>{{ year }}-kurs talabalari</h1>
+    <h1>{{ students.course_year }}-kurs talabalari</h1>
 
     {% if students %}
         <ul>
@@ -14,7 +14,7 @@
             {% endfor %}
         </ul>
     {% else %}
-        <p>{{ year }}-kursda talabalar yo'q.</p>
+        <p>{{ students.course_year }}-kursda talabalar yo'q.</p>
     {% endif %}
 </body>
 </html>
